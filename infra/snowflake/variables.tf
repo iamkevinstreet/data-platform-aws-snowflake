@@ -54,7 +54,7 @@ variable "oidc_audience" {
 variable "credit_quota" {
   description = "The most credits the warehouses may use in a month before they are suspended."
   type        = number
-  default     = 20
+  default     = 7
 
   validation {
     condition     = var.credit_quota > 0 && var.credit_quota <= 100
