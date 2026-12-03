@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The monthly quota is 7 credits, where it was 20.** At $3.00 a credit that is a ceiling of about
+  $21 a month on warehouse time, in place of $60; the daily runs use about 5 credits of it and bill
+  about $13.50. It takes effect at the next `bash infra/snowflake.sh`. The README's Costs gives the
+  figures in dollars.
 - **First applied, Nov 10:** 65 resources, on an Enterprise trial. eeoc-charge-intake and
   ai-operations then loaded and built here, each job signed in as its own service user with its
   workflow's OIDC token: the EEOC's 127 seeds, models and tests in 30 s, the charging party's name

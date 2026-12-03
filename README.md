@@ -30,7 +30,7 @@ down with Terraform unless kept on purpose.
 | --- | --- | --- |
 | Database `KDS` | A schema per layer (raw, staging, intermediate, reference, the marts) and one for each load's staging, each with managed access | [infra/snowflake/main.tf](infra/snowflake/main.tf) |
 | Warehouses | `LOAD_WH`, `BUILD_WH` and `READ_WH`, X-Small, suspended after a minute idle, so each job's credits show on their own | [infra/snowflake/main.tf](infra/snowflake/main.tf) |
-| Credit quota | `KDS_MONTHLY`: a notice at half and four fifths, every warehouse suspended at the quota (20 credits a month by default) | [infra/snowflake/main.tf](infra/snowflake/main.tf) |
+| Credit quota | `KDS_MONTHLY`: a notice at half and four fifths, every warehouse suspended at the quota (7 credits a month by default, about $21 at $3.00 a credit) | [infra/snowflake/main.tf](infra/snowflake/main.tf) |
 | Roles | `LOADER` writes raw, `BUILDER` reads raw and writes the models, `READER` reads the marts; `PERSONAL_DATA_READER`, granted to no one, is the one role a project's masking policy shows a personal field to | [infra/snowflake/main.tf](infra/snowflake/main.tf) |
 | Service users | One per deploying repository and job, such as `EEOC_CHARGE_INTAKE_LOAD`, signed in by GitHub's OIDC token: the subject names the repository by name and id and the job's GitHub environment | [infra/snowflake/main.tf](infra/snowflake/main.tf) |
 | Deployers | The repositories with service users, each by owner/name and numeric id | [infra/snowflake/variables.tf](infra/snowflake/variables.tf) |
@@ -93,8 +93,13 @@ Credits used are what the metering and the monthly quota count: the two warehous
 cloud services, the work Snowflake does outside a warehouse. Both projects together use 0.16 a day.
 The bill is a little less, since Snowflake charges for a day's cloud services only above a tenth of
 that day's warehouse credits: a day of these two runs alone bills about 0.15. Storage for a few
-megabytes is negligible. The monthly quota suspends every warehouse before the trial's credit can
-run out.
+megabytes is negligible.
+
+In dollars, at Snowflake's list price of $3.00 a credit for this edition and region, the daily runs
+bill about $13.50 a month. The monthly quota is the ceiling, whatever goes wrong: at 7 credits,
+about $21, every warehouse is suspended once its running queries end, and at once a tenth over,
+about $23. The quota counts a little more than the bill does, about 5 credits in a month of these
+runs, so it leaves room for a dozen reruns and no more.
 
 ## Layout
 
