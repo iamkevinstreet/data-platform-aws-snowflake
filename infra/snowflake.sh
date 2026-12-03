@@ -6,7 +6,7 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-11-10
-# Last modified on:  2026-11-11
+# Last modified on:  2026-12-03
 #
 # Applies the snowflake root from AWS CloudShell, its state in the
 # account's Terraform state bucket under aws-snowflake/. Terraform signs
@@ -19,8 +19,8 @@
 #
 #   bash infra/snowflake.sh
 #
-# Arguments are passed to terraform apply. To tear everything down when
-# the trial ends: bash infra/snowflake.sh -destroy
+# Arguments are passed to terraform apply. To tear everything down:
+# bash infra/snowflake.sh -destroy
 
 set -euo pipefail
 

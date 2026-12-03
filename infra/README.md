@@ -33,7 +33,9 @@ subject, to check a refused sign-in against.
 
 ### The first apply
 
-1. Sign up for the 30-day trial: Enterprise edition, AWS, US East (N. Virginia).
+1. Sign up for the 30-day trial: Enterprise edition, AWS, US East (N. Virginia). To keep the
+   account past the trial, upgrade it in Snowsight with the `ACCOUNTADMIN` role: Admin, Billing,
+   add a card, then Upgrade. Adding a card alone does not upgrade it.
 2. From AWS CloudShell:
 
    ```bash
@@ -50,7 +52,7 @@ subject, to check a refused sign-in against.
 3. Set what the script prints in each deploying repository: the secret `SNOWFLAKE_ACCOUNT`, the
    variable `SNOWFLAKE_DATABASE`, and the two environments, each limited to the main branch.
 
-After that, `git pull` and `bash infra/snowflake.sh` again for any change. When the trial ends:
+After that, `git pull` and `bash infra/snowflake.sh` again for any change. To take everything down:
 
 ```bash
 bash infra/snowflake.sh -destroy
@@ -59,8 +61,8 @@ bash infra/snowflake.sh -destroy
 then, in a SQL file in Snowsight, `DROP USER KDS_TERRAFORM;`, and in CloudShell,
 `rm -r ~/.snowflake`.
 
-## Not yet known
+## Settled by the first apply and the first runs
 
-These are checked on the first apply and the first runs: whether a trial account lets a service
-user sign in by GitHub's OIDC token as this root sets it up, whether the subject GitHub sends for a
-job with an environment is the form above, and how many credits a day's runs use.
+A trial account lets a service user sign in by GitHub's OIDC token as this root sets it up, and the
+paid account it became does the same. The subject GitHub sends for a job with an environment is the
+form above. A day's runs of both projects use 0.16 credits (the README's Costs).

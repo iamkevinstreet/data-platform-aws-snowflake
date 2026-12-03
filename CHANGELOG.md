@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **The account is paid.** It began as the 30-day trial and was upgraded before the trial ended,
+  so nothing here calls it a trial or plans a teardown at the trial's end any more. The README's
+  status says so, and its pairings table gives the cost in dollars, about $13.50 a month for both
+  projects' daily runs, under the 7-credit quota. The setup notes say how to upgrade, and list
+  what the first runs settled where they listed what was not yet known.
 - **The monthly quota is 7 credits, where it was 20.** At $3.00 a credit that is a ceiling of about
   $21 a month on warehouse time, in place of $60; the daily runs use about 5 credits of it and bill
   about $13.50. It takes effect at the next `bash infra/snowflake.sh`. The README's Costs gives the
