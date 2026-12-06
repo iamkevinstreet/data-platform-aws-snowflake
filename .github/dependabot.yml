@@ -1,0 +1,50 @@
+########################################################################
+#                                                                      #
+#                        .github/dependabot.yml                        #
+#                                                                      #
+########################################################################
+# Author:            Kevin Street
+# Created on:        2026-11-10
+# Last modified on:  2026-12-06
+#
+# Opens weekly pull requests that update the pinned Actions, the uv
+# lockfile and the Terraform providers, each kind's updates grouped
+# into one pull request. A provider's new major version waits for a
+# reviewed change to its range in the root's versions.tf.
+#
+# Each runs on Saturday at 6:00 AM in Chicago, outside the restricted
+# hours (weekdays 7:00 AM to 5:00 PM), so the checks its pull requests
+# start run then too.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: terraform
+    directories: ["/infra/snowflake"]
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      terraform:
+        patterns: ["*"]
