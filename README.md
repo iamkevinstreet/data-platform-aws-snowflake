@@ -13,6 +13,8 @@ Databricks or Snowflake.
 
 Case study: <https://kevindstreet.com/projects/data-platforms-databricks-snowflake/>
 
+Interested in how this was developed or tested? Or just interested in talking? Email [info@kevindstreet.com](mailto:info@kevindstreet.com?subject=From%20GitHub%3A%20data-platform-aws-snowflake). One or two sentences is enough to start.
+
 This repository begins with a release snapshot of the project, made on Dec 6, 2026. The work
 behind it is older, and [CHANGELOG.md](CHANGELOG.md) says where its history is kept.
 

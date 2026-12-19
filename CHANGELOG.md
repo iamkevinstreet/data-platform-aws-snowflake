@@ -10,6 +10,9 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **A way to write from here.** Under the link to the case study, the README gives the email address,
+  with a subject that says the email came from this repository, so a reader who found the project on
+  GitHub can write without going to the site first.
 - **SECURITY.md** says to delete Terraform's user and key if the platform is torn down, where it
   said when the trial ends: the account is paid, and `infra/README.md` gives the teardown.
 - **The toolkit, v0.7.1 to v0.8.5.** Every `kds-*` package moves to utils v0.8.5, and the three
