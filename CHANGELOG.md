@@ -10,6 +10,9 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **The release repositories of the two apps.** `deployers` names ai-operations (1486330636)
+  and eeoc-charge-intake (1486329994) by the ids of their release repositories, which began
+  with a release snapshot on Dec 6, 2026. Applying this version moves the trust to them.
 - **A way to write from here.** Under the link to the case study, the README gives the email address,
   with a subject that says the email came from this repository, so a reader who found the project on
   GitHub can write without going to the site first.

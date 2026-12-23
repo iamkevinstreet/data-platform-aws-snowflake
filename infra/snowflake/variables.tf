@@ -1,6 +1,6 @@
 # Author:            Kevin Street
 # Created on:        2026-11-10
-# Last modified on:  2026-12-03
+# Last modified on:  2026-12-23
 #
 # What changes between accounts: the database's name, the repositories
 # whose workflows load and build here, by name and by GitHub's numeric
@@ -20,8 +20,8 @@ variable "deployers" {
     id         = number
   }))
   default = [
-    { repository = "iamkevinstreet/ai-operations", id = 1450000844 },
-    { repository = "iamkevinstreet/eeoc-charge-intake", id = 1418185196 },
+    { repository = "iamkevinstreet/ai-operations", id = 1486330636 },
+    { repository = "iamkevinstreet/eeoc-charge-intake", id = 1486329994 },
   ]
 
   validation {
