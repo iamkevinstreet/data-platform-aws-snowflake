@@ -6,7 +6,7 @@
 """
 Author:            Kevin Street
 Created on:        2026-11-10
-Last modified on:  2026-11-10
+Last modified on:  2026-12-24
 
 Tests the Terraform without a Snowflake account: every file parses,
 every provider is pinned to a range, no user has a password or a key,
@@ -151,8 +151,10 @@ def _resource(
     kind = required(kind=kind)
     # log.debug("Takes the name, which the caller must give")
     name = required(name=name)
+    # log.debug("Takes the resources, each a type, then a name, then its arguments")
+    resources: list[dict[str, dict[str, dict[str, Any]]]] = blocks["resource"]
     # log.debug("Finds it among the resources")
-    return next(r[kind][name] for r in blocks["resource"] if kind in r and name in r[kind])
+    return next(r[kind][name] for r in resources if kind in r and name in r[kind])
 
 
 # log.debug("Defines one root's locals, merged")

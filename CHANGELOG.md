@@ -10,6 +10,13 @@ names belongs to that history and is not in this repository.
 
 ## Unreleased
 
+- **The tests' resource lookup is typed.** `_resource` in `tests/test_infra.py` returned an item
+  of blocks typed `Any`. mypy 2.4.1 let that pass; mypy 2.5.0 reports it as `Any` returned from a
+  function declared to return `dict[str, Any]`, so the update to 2.5.0 failed the checks. The
+  lookup now reads the resources as what they are, each a type, then a name, then its arguments,
+  as all 12 resources of the root are, so what it returns is typed. No test here calls the
+  lookup; called for each of the 12, it returns that resource. The 8 tests pass, and the types
+  pass on mypy 2.4.1 and on 2.5.0.
 - **The release repositories of the two apps.** `deployers` names ai-operations (1486330636)
   and eeoc-charge-intake (1486329994) by the ids of their release repositories, which began
   with a release snapshot on Dec 6, 2026. Applying this version moves the trust to them.
